@@ -133,7 +133,7 @@ export const TOOLS: Tool[] = [
     hint: "Paste what was said. Names help it assign the actions.",
     maxChars: 8000,
     sample:
-      "Priya: Okay, the autumn blend. Are we still launching on the 6th?\nTom: Roasting's fine for the 6th but the bags aren't. Printer says the 9th at the earliest.\nPriya: Then we launch on the 13th, the Monday after. I don't want to rush it.\nDana: Works for me. I need final photos by the 8th to get the ads built.\nTom: I'll shoot them Thursday.\nPriya: Good. Dana, can you draft the launch email as well?\nDana: Yes, draft to you by the 10th.\nPriya: And we're capping it at 400 bags. Tom, check we have enough green coffee for that.\nTom: Will do, I'll confirm tomorrow.",
+      "Gagan: Okay, the autumn blend. Are we still launching on the 6th?\nTom: Roasting's fine for the 6th but the bags aren't. Printer says the 9th at the earliest.\nGagan: Then we launch on the 13th, the Monday after. I don't want to rush it.\nDana: Works for me. I need final photos by the 8th to get the ads built.\nTom: I'll shoot them Thursday.\nGagan: Good. Dana, can you draft the launch email as well?\nDana: Yes, draft to you by the 10th.\nGagan: And we're capping it at 400 bags. Tom, check we have enough green coffee for that.\nTom: Will do, I'll confirm tomorrow.",
     kinds: [
       {
         id: "minutes",
