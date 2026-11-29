@@ -10,7 +10,8 @@ export const dynamic = "force-dynamic";
 
 export default async function Home() {
   const user = await currentUser().catch(() => null);
-  const sample = DEMO_HISTORY[0];
+  // The example on this page is the ad headlines one, whatever order the samples are kept in.
+  const sample = DEMO_HISTORY.find((item) => item.kind === "headlines") ?? DEMO_HISTORY[0];
   return (
     <div className="landing">
       <header className="topbar">
@@ -49,7 +50,7 @@ export default async function Home() {
             <div className="specimen-copy">
               <p className="specimen-label">Ad headlines</p>
               <ol>
-                {sample.output.split("\n").map((line) => (
+                {sample.output.split("\n").filter((line) => line.trim()).map((line) => (
                   <li key={line}>{line.replace(/^\d+\.\s*/, "")}</li>
                 ))}
               </ol>
