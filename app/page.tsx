@@ -1,8 +1,9 @@
 import Link from "next/link";
 import DemoButton from "@/components/DemoButton";
+import Examples from "@/components/Examples";
 import { billingEnabled } from "@/lib/billing";
-import { TOOLS } from "@/lib/copy";
-import { DEMO_BRAND, DEMO_HISTORY } from "@/lib/demo";
+import { kindOf, TOOLS } from "@/lib/copy";
+import { DEMO_BRAND, DEMO_HISTORY, exampleForEachTool } from "@/lib/demo";
 import { PLANS } from "@/lib/plans";
 import { currentUser } from "@/lib/session";
 
@@ -10,8 +11,21 @@ export const dynamic = "force-dynamic";
 
 export default async function Home() {
   const user = await currentUser().catch(() => null);
-  // The example on this page is the ad headlines one, whatever order the samples are kept in.
+  // The example at the top is the ad headlines one, whatever order the samples are kept in.
   const sample = DEMO_HISTORY.find((item) => item.kind === "headlines") ?? DEMO_HISTORY[0];
+  // Further down, each tool shows a piece of its own.
+  const examples = exampleForEachTool(sample.kind).map(({ toolId, sample: piece }) => {
+    const tool = TOOLS.find((option) => option.id === toolId) ?? TOOLS[0];
+    return {
+      id: tool.id,
+      name: tool.name,
+      summary: tool.summary,
+      kinds: tool.kinds.map((kind) => kind.name).join(", "),
+      kindName: kindOf(piece.kind)?.name ?? tool.name,
+      brief: piece.brief,
+      output: piece.output,
+    };
+  });
   return (
     <div className="landing">
       <header className="topbar">
@@ -60,15 +74,8 @@ export default async function Home() {
 
         <section className="kinds">
           <h2>Four tools, one allowance</h2>
-          <ul>
-            {TOOLS.map((tool) => (
-              <li key={tool.id}>
-                <h3>{tool.name}</h3>
-                <p>{tool.summary}</p>
-                <p className="kind-list">{tool.kinds.map((kind) => kind.name).join(", ")}</p>
-              </li>
-            ))}
-          </ul>
+          <p className="lede">Choose a tool to read something it wrote for {DEMO_BRAND.company}.</p>
+          <Examples company={DEMO_BRAND.company} tools={examples} />
         </section>
 
         <section className="pricing">

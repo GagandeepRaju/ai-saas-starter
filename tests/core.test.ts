@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { buildRequest, kindOf, KINDS, titleFor, toolOf, TOOLS } from "../lib/copy.ts";
+import { DEMO_HISTORY, exampleForEachTool } from "../lib/demo.ts";
 import { hashPassword, newToken, passwordProblem, tokenHash, validEmail, verifyPassword } from "../lib/passwords.ts";
 import { monthOf, planForSubscription, usageFor } from "../lib/plans.ts";
 
@@ -152,4 +153,21 @@ test("a cancelled or unpaid subscription drops the workspace to Free", () => {
   const unpaid = readSubscription({ id: "sub_1", status: "past_due", customer: "cus_1" });
   assert.equal(unpaid.plan, "free");
   assert.equal(unpaid.id, "sub_1", "an unpaid one can still recover, so it is kept");
+});
+
+test("the demo workspace has something written with every tool", () => {
+  for (const sample of DEMO_HISTORY) {
+    assert.ok(kindOf(sample.kind), `${sample.kind} is not something a tool writes`);
+    assert.ok(sample.brief.trim() && sample.output.trim());
+  }
+  for (const tool of TOOLS) {
+    assert.ok(DEMO_HISTORY.some((sample) => toolOf(sample.kind).id === tool.id), `${tool.name} has no example`);
+  }
+});
+
+test("the home page gets one example per tool and does not repeat the one at the top", () => {
+  const examples = exampleForEachTool("headlines");
+  assert.deepEqual(examples.map((example) => example.toolId), TOOLS.map((tool) => tool.id));
+  assert.ok(examples.every((example) => example.sample.kind !== "headlines"));
+  assert.ok(examples.every((example) => toolOf(example.sample.kind).id === example.toolId));
 });

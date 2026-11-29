@@ -258,22 +258,99 @@ textarea {
   letter-spacing: -0.02em;
 }
 
-.kinds ul {
+.kinds .lede {
+  margin-top: 0.4rem;
+}
+
+/* Each tool is a button; the chosen one's example sits underneath. */
+.tool-picker {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
-  gap: 1.5rem 2rem;
-  margin-top: 1.25rem;
-  padding: 0;
-  list-style: none;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin-top: 1.5rem;
 }
 
-.kinds h3 {
+.tool-card {
+  display: grid;
+  gap: 0.3rem;
+  align-content: start;
+  padding: 1rem 1.1rem 1.1rem;
+  font: inherit;
+  text-align: left;
+  color: var(--ink);
+  background: transparent;
+  border: 2px solid var(--line);
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+.tool-card:hover {
+  border-color: var(--soft);
+}
+
+.tool-card.is-chosen {
+  background: var(--sheet);
+  border-color: var(--ink);
+}
+
+.tool-name {
   font-size: 1.1rem;
+  font-weight: 700;
 }
 
-.kinds li p {
-  margin-top: 0.25rem;
+.tool-summary,
+.tool-card .kind-list {
   color: var(--soft);
+}
+
+.tool-card .kind-list {
+  font-size: 0.9rem;
+}
+
+.example {
+  display: grid;
+  grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.6fr);
+  gap: 1.75rem;
+  align-items: start;
+  margin-top: 1.75rem;
+}
+
+.example .specimen-brief {
+  width: auto;
+  margin-top: 0.75rem;
+}
+
+/* Only needed once the cards are too small to carry their own summary. */
+.example-summary {
+  display: none;
+  color: var(--soft);
+}
+
+.example-copy {
+  display: grid;
+  gap: 0.9rem;
+  padding: 1.35rem 1.5rem 1.6rem;
+  background: var(--sheet);
+  border: 2px solid var(--ink);
+  border-radius: 12px;
+}
+
+.example-copy .specimen-label {
+  margin-bottom: 0;
+}
+
+.written-block {
+  max-width: 62ch;
+  font-size: 1.08rem;
+  line-height: 1.5;
+}
+
+.written-title {
+  font-weight: 700;
+}
+
+.written-lines {
+  white-space: pre-line;
 }
 
 .plans {
@@ -656,5 +733,42 @@ textarea {
 
   .hero {
     margin-top: 2.25rem;
+  }
+
+  .tool-picker {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem;
+  }
+
+  .tool-card {
+    padding: 0.7rem 0.85rem;
+  }
+
+  .tool-name {
+    font-size: 1rem;
+  }
+
+  .tool-summary,
+  .tool-card .kind-list {
+    display: none;
+  }
+
+  .example {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+    margin-top: 1.25rem;
+  }
+
+  .example-summary {
+    display: block;
+  }
+
+  .example .specimen-brief {
+    margin-top: 0;
+    transform: rotate(-0.6deg);
+  }
+
+  .example-copy {
+    padding: 1.1rem 1.15rem 1.3rem;
   }
 }
