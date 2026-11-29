@@ -1,5 +1,6 @@
 import Link from "next/link";
 import DemoButton from "@/components/DemoButton";
+import { billingEnabled } from "@/lib/billing";
 import { KINDS } from "@/lib/copy";
 import { DEMO_BRAND, DEMO_HISTORY } from "@/lib/demo";
 import { PLANS } from "@/lib/plans";
@@ -80,7 +81,9 @@ export default async function Home() {
             ))}
           </div>
           <p className="fineprint">
-            Payments run in Stripe's test mode: upgrading uses a test card and no real money moves.
+            {billingEnabled()
+              ? "Payments run in Stripe's test mode: upgrading uses a test card and no real money moves."
+              : "Upgrading is switched off in this demo, so everyone is on the Free plan. The Stripe checkout code is in the repository."}
           </p>
         </section>
       </main>
@@ -88,8 +91,8 @@ export default async function Home() {
       <footer className="foot">
         <p>
           Copyloom is not a real company. It is a portfolio project by{" "}
-          <a href="/">Gagandeep Raju</a> showing sign-up, plans, usage limits, Stripe billing and an AI feature
-          working together. <a href="https://github.com/GagandeepRaju/ai-saas-starter">Source on GitHub</a>.
+          <a href="/">Gagandeep Raju</a> showing sign-up, plans, usage limits, billing and an AI feature working
+          together. <a href="https://github.com/GagandeepRaju/ai-saas-starter">Source on GitHub</a>.
         </p>
       </footer>
     </div>

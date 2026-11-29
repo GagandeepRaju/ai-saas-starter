@@ -81,7 +81,10 @@ export default function BillingPage() {
           <strong>4242 4242 4242 4242</strong>, any future expiry date and any three-digit code.
         </p>
       ) : (
-        <p className="tip">Billing isn't connected in this copy of the demo, so upgrading is switched off.</p>
+        <p className="tip">
+          Upgrading is switched off in this demo, so no payment details are ever asked for. With a Stripe test key
+          configured, the Pro plan gets an upgrade button that opens Stripe Checkout.
+        </p>
       )}
 
       {billing.enabled && billing.hasCustomer && (

@@ -2,7 +2,7 @@
 
 A small but complete software-as-a-service product: people sign up, get a monthly allowance, use an AI feature, hit the limit, and pay to raise it. The AI feature is a marketing copy writer that writes in the customer's brand voice.
 
-**Live demo:** https://gagan.mmigm.com/saas (the "Try the demo workspace" button needs no sign-up)
+**Live demo:** https://gagan.mmigm.com/saas (the "Try the demo workspace" button needs no sign-up; billing is switched off there)
 
 Copyloom is not a real company. This is a portfolio project that shows the parts every AI SaaS needs, working together:
 
@@ -11,7 +11,7 @@ Copyloom is not a real company. This is a portfolio project that shows the parts
 | Accounts | Email and password sign-up and sign-in, sessions, sign-out, account deletion, and a one-click demo workspace |
 | The AI feature | Product descriptions, ad headlines, launch emails and social posts, streamed as they are written by Claude |
 | Plans and limits | Free (10 pieces a month) and Pro (200), counted per calendar month, with a meter in the app |
-| Billing | Stripe Checkout for the upgrade, the Stripe customer portal to cancel, and webhooks that keep the plan in step |
+| Billing | Stripe Checkout for the upgrade, the Stripe customer portal to cancel, and webhooks that keep the plan in step (code included; switched off in the live demo) |
 | Operations | One Docker image, PostgreSQL, CI that starts the image and exercises it |
 
 Built with Next.js (App Router), TypeScript, PostgreSQL, the Claude API and Stripe.
@@ -30,9 +30,11 @@ Built with Next.js (App Router), TypeScript, PostgreSQL, the Claude API and Stri
 
 **Two ways to learn about a payment.** Webhooks are verified against Stripe's signature and handled once each, even if Stripe delivers one twice. Separately, when someone returns from checkout the app asks Stripe directly for their subscription, so the page is right even if the webhook is late. Only a subscription in good standing gives Pro; a cancelled or unpaid one drops the workspace to Free.
 
-## Try the billing
+## Billing in the live demo
 
-In the live demo, open the demo workspace, go to **Plan and billing**, click **Upgrade to Pro**, and pay with Stripe's test card `4242 4242 4242 4242`, any future expiry date and any three-digit code. No real money moves.
+Billing is switched off in the live demo: no Stripe key is configured there, so everyone is on the Free plan and nobody is asked for payment details. The app is built to run this way; the billing page says so and hides the upgrade button.
+
+The Stripe integration is in `lib/billing.ts`. It is type-checked against Stripe's SDK and the rules for reading a subscription are unit-tested, but it has not been run against a Stripe account. To try it, run the app yourself with a Stripe test key and pay with the test card `4242 4242 4242 4242`.
 
 ## Run it
 
