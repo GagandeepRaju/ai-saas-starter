@@ -33,5 +33,7 @@ export const config = {
 
   // Limits that keep a public demo cheap and safe.
   generationsPerDay: number("GENERATIONS_PER_DAY", 500), // across all accounts
+  // On the Free plan, from one network address, however many accounts it opens. 0 turns it off.
+  generationsPerVisitorPerDay: number("GENERATIONS_PER_VISITOR_PER_DAY", 10),
   maxFieldChars: 300,
 };

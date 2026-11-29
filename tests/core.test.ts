@@ -171,3 +171,10 @@ test("the home page gets one example per tool and does not repeat the one at the
   assert.ok(examples.every((example) => example.sample.kind !== "headlines"));
   assert.ok(examples.every((example) => toolOf(example.sample.kind).id === example.toolId));
 });
+
+test("a visitor's daily count is kept under a hash of the address, not the address", async () => {
+  const { visitorKey } = await import("../lib/http.ts");
+  assert.equal(visitorKey("203.0.113.7"), visitorKey("203.0.113.7"));
+  assert.notEqual(visitorKey("203.0.113.7"), visitorKey("203.0.113.8"));
+  assert.ok(!visitorKey("203.0.113.7").includes("203.0.113.7"));
+});

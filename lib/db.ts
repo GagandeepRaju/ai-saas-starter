@@ -101,6 +101,13 @@ async function setUp(): Promise<pg.Pool> {
       day    date PRIMARY KEY,
       count  integer NOT NULL DEFAULT 0
     );
+    -- Count per visitor per day, so opening more accounts doesn't buy more free writing.
+    CREATE TABLE IF NOT EXISTS ${S}.visitor_daily (
+      day      date NOT NULL,
+      visitor  text NOT NULL,
+      count    integer NOT NULL DEFAULT 0,
+      PRIMARY KEY (day, visitor)
+    );
     -- Things the app sets up at Stripe once and must remember (price, webhook secret).
     CREATE TABLE IF NOT EXISTS ${S}.settings (
       key    text PRIMARY KEY,
@@ -231,12 +238,17 @@ export async function usedThisMonth(workspaceId: string, now = new Date()): Prom
 }
 
 /**
- * Takes one unit of this month's allowance, and one of the site's daily
- * allowance, if both have room. Returns which limit refused, or null if the
- * unit was taken. One statement each, so two requests at once can't both take
- * the last unit.
+ * Takes one unit of this month's allowance, one of the visitor's daily
+ * allowance (if a visitor is given) and one of the site's daily allowance, if
+ * all have room. Returns which limit refused, or null if the unit was taken.
+ * One statement each, so two requests at once can't both take the last unit.
  */
-export async function takeUsage(workspaceId: string, monthlyLimit: number, now = new Date()): Promise<"month" | "site" | null> {
+export async function takeUsage(
+  workspaceId: string,
+  monthlyLimit: number,
+  visitor: string | null = null,
+  now = new Date(),
+): Promise<"month" | "visitor" | "site" | null> {
   const pool = await db();
   const client = await pool.connect();
   try {
@@ -250,6 +262,18 @@ export async function takeUsage(workspaceId: string, monthlyLimit: number, now =
     if (!month.rows[0] || monthlyLimit < 1) {
       await client.query("ROLLBACK");
       return "month";
+    }
+    if (visitor && config.generationsPerVisitorPerDay > 0) {
+      const mine = await client.query(
+        `INSERT INTO ${S}.visitor_daily AS v (day, visitor, count) VALUES (current_date, $1, 1)
+         ON CONFLICT (day, visitor) DO UPDATE SET count = v.count + 1 WHERE v.count < $2
+         RETURNING count`,
+        [visitor, config.generationsPerVisitorPerDay],
+      );
+      if (!mine.rows[0]) {
+        await client.query("ROLLBACK");
+        return "visitor";
+      }
     }
     const site = await client.query(
       `INSERT INTO ${S}.daily AS d (day, count) VALUES (current_date, 1)
@@ -272,12 +296,18 @@ export async function takeUsage(workspaceId: string, monthlyLimit: number, now =
 }
 
 /** Gives back a unit taken for a request that then failed. */
-export async function returnUsage(workspaceId: string, now = new Date()): Promise<void> {
+export async function returnUsage(workspaceId: string, visitor: string | null = null, now = new Date()): Promise<void> {
   const pool = await db();
   await pool.query(
     `UPDATE ${S}.usage SET count = greatest(count - 1, 0) WHERE workspace_id = $1 AND month = $2`,
     [workspaceId, monthOf(now)],
   );
+  if (visitor) {
+    await pool.query(
+      `UPDATE ${S}.visitor_daily SET count = greatest(count - 1, 0) WHERE day = current_date AND visitor = $1`,
+      [visitor],
+    );
+  }
 }
 
 export async function saveGeneration(workspaceId: string, kind: string, brief: string, output: string): Promise<Generation> {
@@ -363,6 +393,7 @@ export async function purgeExpired(): Promise<string[]> {
   const pool = await db();
   await pool.query(`DELETE FROM ${S}.sessions WHERE expires_at < now()`);
   await pool.query(`DELETE FROM ${S}.stripe_events WHERE received_at < now() - interval '30 days'`);
+  await pool.query(`DELETE FROM ${S}.visitor_daily WHERE day < current_date - 1`);
   const expired = `(u.is_demo AND u.created_at < now() - ($1 || ' hours')::interval)
                    OR (NOT u.is_demo AND u.created_at < now() - ($2 || ' days')::interval)`;
   const parameters = [String(config.demoAccountHours), String(config.accountDays)];

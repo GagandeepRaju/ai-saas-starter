@@ -80,5 +80,6 @@ Unit tests cover password hashing, session tokens, plan and usage arithmetic, re
 
 - No email is ever sent: there is no address verification and no password reset.
 - One person per workspace. No teams, roles or invitations.
-- Rate limits are kept in memory, which suits one server process and not several.
+- On the Free plan the server also counts writing per visitor address: 10 pieces a day, however many demo workspaces or accounts that address opens (`GENERATIONS_PER_VISITOR_PER_DAY`; the address is kept as a hash and dropped after two days). People behind one shared address share that count.
+- The other rate limits are kept in memory, which suits one server process and not several.
 - It is a public demo, so it cleans up after itself: demo workspaces are deleted after 24 hours and accounts after 7 days.

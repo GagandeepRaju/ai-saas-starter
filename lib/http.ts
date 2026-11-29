@@ -1,4 +1,5 @@
 /** Small helpers shared by the API routes. */
+import { createHash } from "node:crypto";
 import { config } from "./config.ts";
 
 export class HttpError extends Error {
@@ -62,6 +63,11 @@ export function sameOrigin(request: Request): void {
 export function clientIp(request: Request): string {
   const forwarded = request.headers.get("x-forwarded-for");
   return forwarded?.split(",").pop()?.trim() || "unknown";
+}
+
+/** What the daily count per visitor is kept under: a hash, so the address itself is not stored. */
+export function visitorKey(ip: string): string {
+  return createHash("sha256").update(`visitor:${ip}`).digest("hex");
 }
 
 /** In-memory sliding window per key. Enough for a single-instance demo. */
