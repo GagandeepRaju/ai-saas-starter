@@ -74,10 +74,10 @@ export const TOOLS: Tool[] = [
     name: "Proposals",
     summary: "Turn a client, a scope and a price into a proposal you can send.",
     inputLabel: "Client, scope, price and timeline",
-    hint: "Who is the client, what will you do for them, for how much, and by when?",
+    hint: "Who is the client, what will you supply or do for them, for how much, and by when?",
     maxChars: 2500,
     sample:
-      "Client: Marlow Dental, a two-clinic practice. They want a new booking website: 6 pages, online appointment requests, mobile-first. Fixed price $4,800, half up front. Four weeks from deposit. Two rounds of changes included.",
+      "Client: Fenwick & Co, a 40-person architecture office. They want good coffee for the office: 6 kg of our house blend a month, delivered every two weeks, with a grinder on loan. $28 per kg, delivery included. Three-month minimum, then cancel any time. First delivery within a week of signing.",
     kinds: [
       {
         id: "proposal",
@@ -140,7 +140,7 @@ export const TOOLS: Tool[] = [
         name: "Summary and actions",
         summary: "A three-sentence summary, the decisions made, and each action with its owner and date.",
         format:
-          "Meeting notes in three sections, each starting with its title on its own line: 'Summary' (at most three sentences), 'Decisions' (one per line), 'Actions' (one per line as 'Name: task, by date'; leave out the date if none was said). Include only what the input says. If a section has nothing, write 'None recorded'.",
+          "Meeting notes in three sections, each starting with its title on its own line: 'Summary' (at most three sentences), 'Decisions' (one per line), 'Actions' (one per line as 'Name: task, by date'; leave out the date if none was said). An action belongs to the person who said they would do it or was asked to do it. Something a person says they need from someone else is the other person's action, not theirs. Include only what the input says. If a section has nothing, write 'None recorded'.",
       },
       {
         id: "followup",
@@ -171,6 +171,7 @@ Rules:
 - Write in the business's tone of voice. If a detail about the business is missing, write sensibly without it; never leave a placeholder like [Company].
 - Use only facts given in the business details and the input. Do not invent prices, dates, names, statistics, awards, testimonials or guarantees.
 - Plain text only: no Markdown, no asterisks, no bullet symbols.
+- The text is always written on behalf of the business in the business details.
 - If the input is not something this format can be written from, or asks for something deceptive or harmful, reply with one sentence saying what you need instead.`;
 
 function field(label: string, value: string): string {
