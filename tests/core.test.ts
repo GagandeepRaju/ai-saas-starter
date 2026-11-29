@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { buildRequest, kindOf, KINDS, titleFor } from "../lib/copy.ts";
+import { buildRequest, kindOf, KINDS, titleFor, toolOf, TOOLS } from "../lib/copy.ts";
 import { hashPassword, newToken, passwordProblem, tokenHash, validEmail, verifyPassword } from "../lib/passwords.ts";
 import { monthOf, planForSubscription, usageFor } from "../lib/plans.ts";
 
@@ -48,25 +48,41 @@ test("only a subscription in good standing pays for Pro", () => {
   }
 });
 
-test("the request to the model carries the brand, the format and the brief", () => {
+test("the request to the model carries the business, the format and the input", () => {
   const brand = { company: "Larkspur Coffee", product: "Small-batch coffee", audience: "", tone: "Warm, plain-spoken" };
-  const request = buildRequest(brand, KINDS[1], "  Autumn blend launch, Instagram  ");
-  assert.match(request, /Company: Larkspur Coffee/);
+  const request = buildRequest(brand, kindOf("headlines")!, "  Autumn blend launch, Instagram  ");
+  assert.match(request, /Name: Larkspur Coffee/);
   assert.match(request, /Tone of voice: Warm, plain-spoken/);
-  assert.ok(!request.includes("Audience:"), "an empty brand field is left out");
+  assert.ok(!request.includes("Audience:"), "an empty field is left out");
   assert.match(request, /Five ad headlines/);
-  assert.match(request, /<brief>\nAutumn blend launch, Instagram\n<\/brief>/);
+  assert.match(request, /<input>\nAutumn blend launch, Instagram\n<\/input>/);
 });
 
-test("a workspace with no brand details still makes a valid request", () => {
+test("a workspace with no business details still makes a valid request", () => {
   const request = buildRequest({ company: "", product: "", audience: "", tone: "" }, KINDS[0], "A candle");
-  assert.match(request, /No brand details given/);
+  assert.match(request, /No details given/);
 });
 
 test("kinds are looked up by id, and unknown ones are refused", () => {
   assert.equal(kindOf("email")?.name, "Launch email");
+  assert.equal(kindOf("minutes")?.name, "Summary and actions");
   assert.equal(kindOf("essay"), null);
   assert.equal(kindOf(undefined), null);
+});
+
+test("every tool is usable: unique ids, at least one kind, and a sample that fits its own limit", () => {
+  assert.deepEqual(TOOLS.map((tool) => tool.id), ["copy", "proposal", "hiring", "meetings"]);
+  assert.equal(new Set(KINDS.map((kind) => kind.id)).size, KINDS.length, "kind ids are unique across tools");
+  for (const tool of TOOLS) {
+    assert.ok(tool.kinds.length >= 1);
+    assert.ok(tool.sample.length > 20 && tool.sample.length <= tool.maxChars, tool.id);
+  }
+});
+
+test("a kind knows which tool it belongs to, and so how long its input may be", () => {
+  assert.equal(toolOf("minutes").id, "meetings");
+  assert.equal(toolOf("quote").id, "proposal");
+  assert.ok(toolOf("minutes").maxChars > toolOf("social").maxChars, "transcripts may be longer than briefs");
 });
 
 test("history titles are the first line of the brief, shortened", () => {

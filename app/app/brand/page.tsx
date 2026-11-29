@@ -34,7 +34,7 @@ export default function BrandPage() {
   return (
     <section className="narrow">
       <h1>Brand voice</h1>
-      <p className="lede">Everything Copyloom writes for you starts from these four answers.</p>
+      <p className="lede">Every tool starts from these four answers.</p>
       <form onSubmit={save} className="stack">
         {FIELDS.map((field) => (
           <label key={field.name}>

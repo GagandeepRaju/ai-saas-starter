@@ -5,7 +5,7 @@ export type PlanId = "free" | "pro";
 export interface Plan {
   id: PlanId;
   name: string;
-  /** Pieces of copy per calendar month. */
+  /** Pieces of writing per calendar month, across all tools. */
   monthlyLimit: number;
   /** Price in US cents per month. */
   price: number;
@@ -13,8 +13,8 @@ export interface Plan {
 }
 
 export const PLANS: Record<PlanId, Plan> = {
-  free: { id: "free", name: "Free", monthlyLimit: 10, price: 0, summary: "10 pieces of copy a month" },
-  pro: { id: "pro", name: "Pro", monthlyLimit: 200, price: 1900, summary: "200 pieces of copy a month" },
+  free: { id: "free", name: "Free", monthlyLimit: 10, price: 0, summary: "10 pieces of writing a month" },
+  pro: { id: "pro", name: "Pro", monthlyLimit: 200, price: 1900, summary: "200 pieces of writing a month" },
 };
 
 export interface Usage {

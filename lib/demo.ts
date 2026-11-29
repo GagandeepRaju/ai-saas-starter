@@ -11,6 +11,12 @@ export const DEMO_BRAND: Brand = {
 // Written by hand as examples; a real workspace fills this list by generating.
 export const DEMO_HISTORY = [
   {
+    kind: "minutes",
+    brief: "Launch planning call for the autumn blend (Priya, Tom, Dana)",
+    output:
+      "Summary\nThe autumn blend launch moves from the 6th to Monday the 13th because the printed bags won't arrive before the 9th. The run is capped at 400 bags.\n\nDecisions\nLaunch on Monday the 13th.\nCap the run at 400 bags.\n\nActions\nTom: shoot the product photos, by Thursday\nTom: confirm there is enough green coffee for 400 bags, by tomorrow\nDana: build the ads once photos arrive, photos needed by the 8th\nDana: draft the launch email and send it to Priya, by the 10th",
+  },
+  {
     kind: "headlines",
     brief: "Autumn blend, limited run, for Instagram ads",
     output:

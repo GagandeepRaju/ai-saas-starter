@@ -1,6 +1,6 @@
 import Anthropic from "@anthropic-ai/sdk";
 import { config } from "@/lib/config";
-import { buildRequest, kindOf, SYSTEM_PROMPT } from "@/lib/copy";
+import { buildRequest, kindOf, SYSTEM_PROMPT, toolOf } from "@/lib/copy";
 import { returnUsage, saveGeneration, takeUsage, usedThisMonth, workspaceOf } from "@/lib/db";
 import { handle, HttpError, jsonBody, limit, sameOrigin, textField } from "@/lib/http";
 import { PLANS, usageFor } from "@/lib/plans";
@@ -13,11 +13,11 @@ export function POST(request: Request) {
   return handle(async () => {
     sameOrigin(request);
     const user = await requireUser();
-    limit("generate", user.id, "That's a lot of copy in one hour. Take a short break and try again.");
+    limit("generate", user.id, "That's a lot of writing in one hour. Take a short break and try again.");
     const body = await jsonBody(request);
     const kind = kindOf(body.kind);
-    if (!kind) throw new HttpError(400, "Choose what kind of copy to write.");
-    const brief = textField(body, "brief", config.maxBriefChars);
+    if (!kind) throw new HttpError(400, "Choose what to write.");
+    const brief = textField(body, "brief", toolOf(kind.id).maxChars);
     if (!config.anthropicApiKey) throw new HttpError(503, "The writer isn't connected in this demo.");
 
     const workspace = await workspaceOf(user.id);
@@ -25,7 +25,7 @@ export function POST(request: Request) {
     // The allowance is taken before the model is called and given back if the call fails.
     const refused = await takeUsage(workspace.id, plan.monthlyLimit);
     if (refused === "month") {
-      throw new HttpError(402, `You've used all ${plan.monthlyLimit} pieces of copy in this month's ${plan.name} allowance.`);
+      throw new HttpError(402, `You've used all ${plan.monthlyLimit} pieces in this month's ${plan.name} allowance.`);
     }
     if (refused === "site") throw new HttpError(429, "This demo has reached its limit for today. Try again tomorrow.");
 
@@ -55,7 +55,7 @@ export function POST(request: Request) {
         } catch (error) {
           console.error(error);
           await returnUsage(workspace.id).catch(() => undefined);
-          send("error", { error: "The copy couldn't be written this time. Nothing was taken from your allowance." });
+          send("error", { error: "That couldn't be written this time. Nothing was taken from your allowance." });
         } finally {
           controller.close();
         }

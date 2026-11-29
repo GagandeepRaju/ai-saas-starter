@@ -1,7 +1,7 @@
 import Link from "next/link";
 import DemoButton from "@/components/DemoButton";
 import { billingEnabled } from "@/lib/billing";
-import { KINDS } from "@/lib/copy";
+import { TOOLS } from "@/lib/copy";
 import { DEMO_BRAND, DEMO_HISTORY } from "@/lib/demo";
 import { PLANS } from "@/lib/plans";
 import { currentUser } from "@/lib/session";
@@ -23,10 +23,10 @@ export default async function Home() {
       <main>
         <section className="hero">
           <div>
-            <h1>Describe the product. Get the copy.</h1>
+            <h1>The writing your business keeps putting off.</h1>
             <p className="lede">
-              Copyloom writes product descriptions, ad headlines, launch emails and social posts in your brand's
-              voice. Tell it once who you are and how you sound; after that, a one-line brief is enough.
+              Copyloom writes your marketing copy, client proposals, job adverts and meeting notes. Tell it once
+              who you are and how you sound; after that, a few lines of input are enough.
             </p>
             <div className="actions">
               {user ? (
@@ -43,7 +43,7 @@ export default async function Home() {
 
           <figure className="specimen" aria-label="An example from the demo workspace">
             <div className="specimen-brief">
-              <p className="specimen-label">Brief, for {DEMO_BRAND.company}</p>
+              <p className="specimen-label">Marketing copy brief, for {DEMO_BRAND.company}</p>
               <p>{sample.brief}</p>
             </div>
             <div className="specimen-copy">
@@ -58,12 +58,13 @@ export default async function Home() {
         </section>
 
         <section className="kinds">
-          <h2>What it writes</h2>
+          <h2>Four tools, one allowance</h2>
           <ul>
-            {KINDS.map((kind) => (
-              <li key={kind.id}>
-                <h3>{kind.name}</h3>
-                <p>{kind.summary}</p>
+            {TOOLS.map((tool) => (
+              <li key={tool.id}>
+                <h3>{tool.name}</h3>
+                <p>{tool.summary}</p>
+                <p className="kind-list">{tool.kinds.map((kind) => kind.name).join(", ")}</p>
               </li>
             ))}
           </ul>
@@ -76,7 +77,7 @@ export default async function Home() {
               <div key={plan.id} className="plan">
                 <h3>{plan.name}</h3>
                 <p className="price">{plan.price ? `$${plan.price / 100} a month` : "$0"}</p>
-                <p>{plan.summary}, in all four formats, with your brand voice and a saved history.</p>
+                <p>{plan.summary}, across all four tools, with your brand voice and a saved history.</p>
               </div>
             ))}
           </div>

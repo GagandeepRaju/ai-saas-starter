@@ -33,6 +33,5 @@ export const config = {
 
   // Limits that keep a public demo cheap and safe.
   generationsPerDay: number("GENERATIONS_PER_DAY", 500), // across all accounts
-  maxBriefChars: 1500,
   maxFieldChars: 300,
 };

@@ -46,7 +46,7 @@ export default function BillingPage() {
   return (
     <section className="narrow">
       <h1>Plan and billing</h1>
-      {welcome && <p className="tip is-good">You're on Pro. Your allowance is now 200 pieces of copy a month.</p>}
+      {welcome && <p className="tip is-good">You're on Pro. Your allowance is now 200 pieces of writing a month.</p>}
 
       <div className="current">
         <p>
@@ -96,7 +96,7 @@ export default function BillingPage() {
       )}
 
       <h2 className="danger-title">Delete account</h2>
-      <p>Removes your account, brand voice and all your copy straight away{pro ? ", and cancels the subscription" : ""}.</p>
+      <p>Removes your account, brand voice and everything you've written straight away{pro ? ", and cancels the subscription" : ""}.</p>
       <p>
         <button type="button" className="button is-danger" onClick={removeAccount}>Delete my account</button>
       </p>

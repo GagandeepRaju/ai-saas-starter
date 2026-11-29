@@ -1,6 +1,13 @@
 # Copyloom: an AI SaaS starter
 
-A small but complete software-as-a-service product: people sign up, get a monthly allowance, use an AI feature, hit the limit, and pay to raise it. The AI feature is a marketing copy writer that writes in the customer's brand voice.
+A small but complete software-as-a-service product: people sign up, get a monthly allowance, use AI tools, hit the limit, and pay to raise it. The product is a workspace of four writing tools for small businesses, all writing in the customer's brand voice and sharing one allowance:
+
+| Tool | What it writes |
+| --- | --- |
+| Marketing copy | Product descriptions, ad headlines, launch emails, social posts |
+| Proposals | A project proposal or a quote email, from a client, a scope and a price |
+| Hiring | A job advert, screening questions, a rejection email |
+| Meeting notes | A summary with decisions and actions, or a follow-up email, from a transcript |
 
 **Live demo:** https://gagan.mmigm.com/saas (the "Try the demo workspace" button needs no sign-up; billing is switched off there)
 
@@ -9,8 +16,8 @@ Copyloom is not a real company. This is a portfolio project that shows the parts
 | Part | What's here |
 | --- | --- |
 | Accounts | Email and password sign-up and sign-in, sessions, sign-out, account deletion, and a one-click demo workspace |
-| The AI feature | Product descriptions, ad headlines, launch emails and social posts, streamed as they are written by Claude |
-| Plans and limits | Free (10 pieces a month) and Pro (200), counted per calendar month, with a meter in the app |
+| The AI tools | Four tools and eleven formats, each a format definition in one file, streamed as they are written by the Claude API |
+| Plans and limits | Free (10 pieces a month) and Pro (200), counted per calendar month across all tools, with a meter in the app |
 | Billing | Stripe Checkout for the upgrade, the Stripe customer portal to cancel, and webhooks that keep the plan in step (code included; switched off in the live demo) |
 | Operations | One Docker image, PostgreSQL, CI that starts the image and exercises it |
 
@@ -24,7 +31,9 @@ Built with Next.js (App Router), TypeScript, PostgreSQL, the Claude API and Stri
 
 **Usage that can't be overdrawn.** Taking a unit of allowance is a single SQL statement (`INSERT ... ON CONFLICT DO UPDATE ... WHERE count < limit`), so two requests arriving together can't both take the last unit. The unit is taken before the model is called and given back if the call fails. Usage is counted in its own table, so deleting a piece of copy doesn't hand the allowance back.
 
-**The prompt.** The brand voice, the format (with its length limits) and the brief go to the model as separate, labelled parts. The model is told to use only facts it was given: no invented prices, statistics or testimonials.
+**Tools as data.** A tool is an entry in `lib/copy.ts`: its name, its input limit, an example input, and the formats it can write, each with exact length and layout instructions. Adding a tool or a format means adding an entry; the screen, the API and the allowance pick it up.
+
+**The prompt.** The brand voice, the format and the input go to the model as separate, labelled parts. The model is told to use only facts it was given: no invented prices, dates, names or testimonials. For meeting notes that means decisions and owners come only from the transcript.
 
 **Stripe, with one key.** The app needs only a Stripe test secret key. On first use it creates the Pro price, registers its own webhook endpoint (and remembers the signing secret), and configures the customer portal. It refuses a live key, because this is a demo.
 
@@ -53,7 +62,7 @@ For development: `npm install`, start PostgreSQL (`docker compose up db`), then 
 npm test
 ```
 
-Unit tests cover password hashing, session tokens, plan and usage arithmetic, reading Stripe subscriptions, the prompt, input checks, the cross-site guard and the rate limiter. CI also type-checks, builds, starts the Docker image with a database, and checks that the workspace is closed to signed-out visitors and that a demo account opens with its sample content.
+Unit tests cover password hashing, session tokens, plan and usage arithmetic, reading Stripe subscriptions, the tools and the prompt, input checks, the cross-site guard and the rate limiter. CI also type-checks, builds, starts the Docker image with a database, and checks that the workspace is closed to signed-out visitors and that a demo account opens with its sample content.
 
 ## What's in the repository
 
@@ -61,7 +70,7 @@ Unit tests cover password hashing, session tokens, plan and usage arithmetic, re
 | --- | --- |
 | `lib/passwords.ts`, `lib/session.ts` | Hashing, tokens, the session cookie |
 | `lib/db.ts` | Tables and queries, including the allowance |
-| `lib/copy.ts` | The kinds of copy and the prompt |
+| `lib/copy.ts` | The four tools, their formats, and the prompt |
 | `lib/plans.ts` | Plans, usage, and which Stripe states pay for Pro |
 | `lib/billing.ts` | Checkout, portal, webhooks, self-setup at Stripe |
 | `app/api/` | The routes |

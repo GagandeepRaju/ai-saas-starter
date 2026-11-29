@@ -4,8 +4,8 @@ import type { ReactNode } from "react";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Copyloom: marketing copy in your brand's voice",
-  description: "A demo SaaS: describe a product and get product descriptions, ad headlines, emails and posts in your brand's voice.",
+  title: "Copyloom: writing tools for small businesses",
+  description: "A demo SaaS with four AI writing tools: marketing copy, proposals, job adverts and meeting notes, in your brand's voice.",
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
