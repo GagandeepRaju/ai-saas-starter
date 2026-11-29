@@ -1,0 +1,73 @@
+# Copyloom: an AI SaaS starter
+
+A small but complete software-as-a-service product: people sign up, get a monthly allowance, use an AI feature, hit the limit, and pay to raise it. The AI feature is a marketing copy writer that writes in the customer's brand voice.
+
+**Live demo:** https://gagan.mmigm.com/saas (the "Try the demo workspace" button needs no sign-up)
+
+Copyloom is not a real company. This is a portfolio project that shows the parts every AI SaaS needs, working together:
+
+| Part | What's here |
+| --- | --- |
+| Accounts | Email and password sign-up and sign-in, sessions, sign-out, account deletion, and a one-click demo workspace |
+| The AI feature | Product descriptions, ad headlines, launch emails and social posts, streamed as they are written by Claude |
+| Plans and limits | Free (10 pieces a month) and Pro (200), counted per calendar month, with a meter in the app |
+| Billing | Stripe Checkout for the upgrade, the Stripe customer portal to cancel, and webhooks that keep the plan in step |
+| Operations | One Docker image, PostgreSQL, CI that starts the image and exercises it |
+
+Built with Next.js (App Router), TypeScript, PostgreSQL, the Claude API and Stripe.
+
+## How the pieces work
+
+**Passwords and sessions.** Passwords are hashed with scrypt and a per-password salt. Signing in creates a random token; the browser gets it in an `HttpOnly`, `SameSite=Lax` cookie, and the database stores only its SHA-256 hash, so a copy of the sessions table can't be used to sign in. Sign-in takes the same time whether or not the email exists, and attempts are rate-limited.
+
+**Cross-site requests.** Every state-changing route checks that the request's `Origin` is this site, on top of the cookie's `SameSite` setting.
+
+**Usage that can't be overdrawn.** Taking a unit of allowance is a single SQL statement (`INSERT ... ON CONFLICT DO UPDATE ... WHERE count < limit`), so two requests arriving together can't both take the last unit. The unit is taken before the model is called and given back if the call fails. Usage is counted in its own table, so deleting a piece of copy doesn't hand the allowance back.
+
+**The prompt.** The brand voice, the format (with its length limits) and the brief go to the model as separate, labelled parts. The model is told to use only facts it was given: no invented prices, statistics or testimonials.
+
+**Stripe, with one key.** The app needs only a Stripe test secret key. On first use it creates the Pro price, registers its own webhook endpoint (and remembers the signing secret), and configures the customer portal. It refuses a live key, because this is a demo.
+
+**Two ways to learn about a payment.** Webhooks are verified against Stripe's signature and handled once each, even if Stripe delivers one twice. Separately, when someone returns from checkout the app asks Stripe directly for their subscription, so the page is right even if the webhook is late. Only a subscription in good standing gives Pro; a cancelled or unpaid one drops the workspace to Free.
+
+## Try the billing
+
+In the live demo, open the demo workspace, go to **Plan and billing**, click **Upgrade to Pro**, and pay with Stripe's test card `4242 4242 4242 4242`, any future expiry date and any three-digit code. No real money moves.
+
+## Run it
+
+```bash
+cp .env.example .env     # add a Claude API key; a Stripe test key is optional
+docker compose up --build
+```
+
+Then open http://localhost:3000. Without a Stripe key the app runs with billing switched off. For Stripe's webhooks to arrive, `PUBLIC_URL` must be an address Stripe can reach; without that, the plan still updates when you return from checkout.
+
+For development: `npm install`, start PostgreSQL (`docker compose up db`), then `npm run dev`.
+
+## Tests
+
+```bash
+npm test
+```
+
+Unit tests cover password hashing, session tokens, plan and usage arithmetic, reading Stripe subscriptions, the prompt, input checks, the cross-site guard and the rate limiter. CI also type-checks, builds, starts the Docker image with a database, and checks that the workspace is closed to signed-out visitors and that a demo account opens with its sample content.
+
+## What's in the repository
+
+| Path | What it is |
+| --- | --- |
+| `lib/passwords.ts`, `lib/session.ts` | Hashing, tokens, the session cookie |
+| `lib/db.ts` | Tables and queries, including the allowance |
+| `lib/copy.ts` | The kinds of copy and the prompt |
+| `lib/plans.ts` | Plans, usage, and which Stripe states pay for Pro |
+| `lib/billing.ts` | Checkout, portal, webhooks, self-setup at Stripe |
+| `app/api/` | The routes |
+| `app/`, `components/` | The pages |
+
+## Limits
+
+- No email is ever sent: there is no address verification and no password reset.
+- One person per workspace. No teams, roles or invitations.
+- Rate limits are kept in memory, which suits one server process and not several.
+- It is a public demo, so it cleans up after itself: demo workspaces are deleted after 24 hours and accounts after 7 days.

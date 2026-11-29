@@ -1,0 +1,97 @@
+import Link from "next/link";
+import DemoButton from "@/components/DemoButton";
+import { KINDS } from "@/lib/copy";
+import { DEMO_BRAND, DEMO_HISTORY } from "@/lib/demo";
+import { PLANS } from "@/lib/plans";
+import { currentUser } from "@/lib/session";
+
+export const dynamic = "force-dynamic";
+
+export default async function Home() {
+  const user = await currentUser().catch(() => null);
+  const sample = DEMO_HISTORY[0];
+  return (
+    <div className="landing">
+      <header className="topbar">
+        <span className="wordmark">Copyloom</span>
+        <nav>
+          {user ? <Link href="/app">Open your workspace</Link> : <Link href="/signin">Sign in</Link>}
+        </nav>
+      </header>
+
+      <main>
+        <section className="hero">
+          <div>
+            <h1>Describe the product. Get the copy.</h1>
+            <p className="lede">
+              Copyloom writes product descriptions, ad headlines, launch emails and social posts in your brand's
+              voice. Tell it once who you are and how you sound; after that, a one-line brief is enough.
+            </p>
+            <div className="actions">
+              {user ? (
+                <Link href="/app" className="button is-primary">Open your workspace</Link>
+              ) : (
+                <>
+                  <DemoButton />
+                  <Link href="/signup" className="button">Create an account</Link>
+                </>
+              )}
+            </div>
+            <p className="fineprint">The demo opens a ready-made workspace. Nothing to type, nothing to pay.</p>
+          </div>
+
+          <figure className="specimen" aria-label="An example from the demo workspace">
+            <div className="specimen-brief">
+              <p className="specimen-label">Brief, for {DEMO_BRAND.company}</p>
+              <p>{sample.brief}</p>
+            </div>
+            <div className="specimen-copy">
+              <p className="specimen-label">Ad headlines</p>
+              <ol>
+                {sample.output.split("\n").map((line) => (
+                  <li key={line}>{line.replace(/^\d+\.\s*/, "")}</li>
+                ))}
+              </ol>
+            </div>
+          </figure>
+        </section>
+
+        <section className="kinds">
+          <h2>What it writes</h2>
+          <ul>
+            {KINDS.map((kind) => (
+              <li key={kind.id}>
+                <h3>{kind.name}</h3>
+                <p>{kind.summary}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section className="pricing">
+          <h2>Plans</h2>
+          <div className="plans">
+            {Object.values(PLANS).map((plan) => (
+              <div key={plan.id} className="plan">
+                <h3>{plan.name}</h3>
+                <p className="price">{plan.price ? `$${plan.price / 100} a month` : "$0"}</p>
+                <p>{plan.summary}, in all four formats, with your brand voice and a saved history.</p>
+              </div>
+            ))}
+          </div>
+          <p className="fineprint">
+            Payments run in Stripe's test mode: upgrading uses a test card and no real money moves.
+          </p>
+        </section>
+      </main>
+
+      <footer className="foot">
+        <p>
+          Copyloom is not a real company. It is a portfolio project by{" "}
+          <a href="/">Gagandeep Raju</a> showing sign-up, plans, usage limits, Stripe billing and an AI feature
+          working together. <a href="https://github.com/GagandeepRaju/ai-saas-starter">Source on GitHub</a>.
+        </p>
+      </footer>
+    </div>
+  );
+}

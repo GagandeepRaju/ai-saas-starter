@@ -1,0 +1,601 @@
+/* Copyloom. A copy desk: pale mint paper, near-black green ink, and one loud
+   colour, a hot pink, kept for the thing you are meant to press. The copy
+   itself is always set large on white, because it is the product. */
+
+:root {
+  --paper: #f1f6f2;
+  --sheet: #ffffff;
+  --ink: #0e1f18;
+  --soft: #4c6157;
+  --line: #c9d7ce;
+  --pink: #ff4f8b;
+  --pink-deep: #c2185b;
+  --good: #1c7a4b;
+
+  font-family: "Gabarito Variable", system-ui, sans-serif;
+  font-size: 106.25%;
+  line-height: 1.5;
+  color: var(--ink);
+  background: var(--paper);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+figure,
+fieldset {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 0.18em;
+}
+
+a:hover {
+  color: var(--pink-deep);
+}
+
+:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.wordmark {
+  font-size: 1.35rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+}
+
+.button {
+  display: inline-block;
+  padding: 0.7rem 1.2rem;
+  font: inherit;
+  font-weight: 700;
+  color: var(--ink);
+  text-decoration: none;
+  background: var(--sheet);
+  border: 2px solid var(--ink);
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.button:hover:not(:disabled) {
+  color: var(--sheet);
+  background: var(--ink);
+}
+
+.button.is-primary {
+  background: var(--pink);
+}
+
+.button.is-primary:hover:not(:disabled) {
+  color: var(--ink);
+  background: #ff86ae;
+}
+
+.button.is-small {
+  padding: 0.3rem 0.75rem;
+  font-size: 0.9rem;
+  border-width: 1.5px;
+}
+
+.button.is-danger {
+  color: var(--pink-deep);
+  border-color: var(--pink-deep);
+}
+
+.button.is-danger:hover {
+  color: var(--sheet);
+  background: var(--pink-deep);
+}
+
+.button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.link {
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.problem {
+  color: var(--pink-deep);
+  font-weight: 600;
+}
+
+.fineprint,
+.hint {
+  font-size: 0.88rem;
+  font-weight: 400;
+  color: var(--soft);
+}
+
+.tip {
+  max-width: 62ch;
+  padding: 0.75rem 1rem;
+  background: var(--sheet);
+  border-left: 4px solid var(--ink);
+}
+
+.tip.is-good {
+  border-left-color: var(--good);
+}
+
+label {
+  display: grid;
+  gap: 0.35rem;
+  font-weight: 600;
+}
+
+input:not([type="radio"]),
+textarea {
+  width: 100%;
+  padding: 0.65rem 0.75rem;
+  font: inherit;
+  font-weight: 400;
+  color: var(--ink);
+  background: var(--sheet);
+  border: 1.5px solid var(--soft);
+  border-radius: 8px;
+}
+
+textarea {
+  resize: vertical;
+}
+
+/* --- Landing ------------------------------------------------------------------ */
+
+.landing,
+.shell {
+  max-width: 70rem;
+  margin: 0 auto;
+  padding: 1.25rem 1.25rem 3rem;
+}
+
+.topbar {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: 3rem;
+  align-items: center;
+  margin-top: 3.5rem;
+}
+
+.hero h1 {
+  font-size: clamp(2.6rem, 6.4vw, 4.6rem);
+  font-weight: 800;
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+}
+
+.lede {
+  max-width: 54ch;
+  margin-top: 1.2rem;
+  font-size: 1.15rem;
+  color: var(--soft);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 1.75rem 0 0.75rem;
+}
+
+/* A brief on a slip of paper, and the copy it turned into. */
+.specimen {
+  display: grid;
+  gap: 0;
+}
+
+.specimen-label {
+  margin-bottom: 0.35rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--soft);
+}
+
+.specimen-brief {
+  width: 86%;
+  padding: 1rem 1.15rem;
+  background: var(--paper);
+  border: 2px dashed var(--soft);
+  border-radius: 12px;
+  transform: rotate(-1.5deg);
+}
+
+.specimen-copy {
+  margin: -0.6rem 0 0 8%;
+  padding: 1.25rem 1.4rem 1.4rem;
+  background: var(--sheet);
+  border: 2px solid var(--ink);
+  border-radius: 12px;
+  box-shadow: 8px 8px 0 var(--pink);
+}
+
+.specimen-copy ol {
+  display: grid;
+  gap: 0.45rem;
+  padding-left: 1.3rem;
+  font-size: 1.2rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.kinds,
+.pricing {
+  margin-top: 4.5rem;
+}
+
+.landing h2 {
+  font-size: 1.7rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.kinds ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  gap: 1.5rem 2rem;
+  margin-top: 1.25rem;
+  padding: 0;
+  list-style: none;
+}
+
+.kinds h3 {
+  font-size: 1.1rem;
+}
+
+.kinds li p {
+  margin-top: 0.25rem;
+  color: var(--soft);
+}
+
+.plans {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: 1rem;
+  max-width: 46rem;
+  margin: 1.25rem 0 1rem;
+}
+
+.plan {
+  display: grid;
+  gap: 0.4rem;
+  align-content: start;
+  padding: 1.25rem 1.35rem 1.4rem;
+  background: var(--sheet);
+  border: 2px solid var(--line);
+  border-radius: 12px;
+}
+
+.plan.is-current {
+  border-color: var(--ink);
+}
+
+.plan h2,
+.plan h3 {
+  font-size: 1.2rem;
+  font-weight: 800;
+}
+
+.price {
+  font-size: 1.6rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.plan-state {
+  font-weight: 700;
+  color: var(--good);
+}
+
+.plan .button {
+  justify-self: start;
+  margin-top: 0.5rem;
+}
+
+.foot {
+  max-width: 62ch;
+  margin-top: 4.5rem;
+  padding-top: 1.5rem;
+  font-size: 0.92rem;
+  color: var(--soft);
+  border-top: 2px solid var(--line);
+}
+
+/* --- Sign in ---------------------------------------------------------------------- */
+
+.auth {
+  display: grid;
+  gap: 1.1rem;
+  max-width: 24rem;
+  margin: 0 auto;
+  padding: 2.5rem 1.25rem 3rem;
+}
+
+.auth h1 {
+  margin-top: 1.5rem;
+  font-size: 2rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.auth form,
+.stack {
+  display: grid;
+  gap: 1rem;
+}
+
+.auth form .button,
+.stack .button {
+  justify-self: start;
+}
+
+.or {
+  display: grid;
+  gap: 0.6rem;
+  justify-items: start;
+  padding-top: 1.25rem;
+  border-top: 2px solid var(--line);
+}
+
+/* --- Workspace ---------------------------------------------------------------------- */
+
+.appbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem 2rem;
+}
+
+.appbar nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+  flex: 1;
+}
+
+.appbar nav a {
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.appbar nav a[aria-current="page"] {
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+  text-decoration-color: var(--pink);
+  text-underline-offset: 0.35em;
+}
+
+.who {
+  display: flex;
+  gap: 1rem;
+  font-size: 0.92rem;
+  color: var(--soft);
+}
+
+.banner {
+  margin-top: 1rem;
+  padding: 0.6rem 0.9rem;
+  font-size: 0.95rem;
+  background: var(--sheet);
+  border: 1.5px dashed var(--soft);
+  border-radius: 8px;
+}
+
+.content {
+  margin-top: 2.25rem;
+}
+
+.content h1 {
+  font-size: clamp(1.9rem, 4.5vw, 2.6rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+
+.content h2 {
+  font-size: 1.3rem;
+  font-weight: 800;
+}
+
+.loading,
+.empty {
+  color: var(--soft);
+}
+
+.writer {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 2.5rem;
+  align-items: start;
+}
+
+.compose {
+  display: grid;
+  gap: 1.1rem;
+}
+
+.compose form {
+  display: grid;
+  gap: 1.1rem;
+}
+
+.kinds-picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0;
+  border: 0;
+}
+
+.kinds-picker legend {
+  width: 100%;
+  padding: 0;
+  margin-bottom: 0.4rem;
+  font-weight: 600;
+}
+
+.kinds-picker label {
+  display: block;
+  padding: 0.45rem 0.9rem;
+  font-weight: 600;
+  background: var(--sheet);
+  border: 1.5px solid var(--soft);
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.kinds-picker label.is-chosen {
+  color: var(--sheet);
+  background: var(--ink);
+  border-color: var(--ink);
+}
+
+.kinds-picker input {
+  position: absolute;
+  opacity: 0;
+}
+
+.kinds-picker label:has(input:focus-visible) {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.compose-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.5rem;
+}
+
+.meter {
+  display: grid;
+  gap: 0.3rem;
+  min-width: 11rem;
+  font-size: 0.92rem;
+  color: var(--soft);
+}
+
+.meter strong {
+  color: var(--ink);
+}
+
+.meter-track {
+  height: 0.5rem;
+  background: var(--sheet);
+  border: 1.5px solid var(--ink);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.meter-track span {
+  display: block;
+  height: 100%;
+  background: var(--ink);
+}
+
+.meter-track span.is-empty {
+  background: var(--pink-deep);
+}
+
+.results {
+  display: grid;
+  gap: 1rem;
+}
+
+.piece {
+  display: grid;
+  gap: 0.5rem;
+  padding: 1.15rem 1.3rem 1.2rem;
+  background: var(--sheet);
+  border: 2px solid var(--ink);
+  border-radius: 12px;
+}
+
+.piece.is-writing {
+  box-shadow: 6px 6px 0 var(--pink);
+}
+
+.piece-kind {
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.piece-brief {
+  font-size: 0.9rem;
+  color: var(--soft);
+}
+
+.piece-text {
+  font-size: 1.12rem;
+  line-height: 1.45;
+  white-space: pre-wrap;
+}
+
+.piece-actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  font-size: 0.9rem;
+  color: var(--soft);
+}
+
+.narrow {
+  display: grid;
+  gap: 1.25rem;
+  max-width: 46rem;
+}
+
+.narrow .lede {
+  margin-top: -0.5rem;
+}
+
+.current {
+  display: grid;
+  gap: 0.75rem;
+  max-width: 30rem;
+}
+
+.danger-title {
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 2px solid var(--line);
+}
+
+@media (max-width: 52rem) {
+  .hero,
+  .writer {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hero {
+    margin-top: 2.25rem;
+  }
+}

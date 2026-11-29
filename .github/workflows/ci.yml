@@ -1,0 +1,38 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  app:
+    name: Tests, types and build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run typecheck
+      - run: npm run build
+
+  docker:
+    name: Docker image, started with a database
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker compose up --build -d
+      - name: The app answers, guards the workspace, and opens a demo account
+        run: |
+          for attempt in $(seq 1 30); do
+            curl -fsS http://localhost:3000/api/health && break
+            sleep 2
+          done
+          test "$(curl -s -o /dev/null -w '%{http_code}' http://localhost:3000/app)" = 307
+          curl -fsS -c jar -X POST -H 'content-type: application/json' -d '{}' http://localhost:3000/api/auth/demo
+          curl -fsS -b jar http://localhost:3000/api/account | grep -q '"isDemo":true'
+          curl -fsS -b jar http://localhost:3000/api/copy | grep -q 'Autumn blend'
