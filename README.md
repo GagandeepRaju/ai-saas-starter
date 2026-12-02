@@ -11,6 +11,8 @@ A small but complete software-as-a-service product: people sign up, get a monthl
 
 **Live demo:** https://gagan.mmigm.com/saas (the "Try the demo workspace" button needs no sign-up; billing is switched off there)
 
+![The Copyloom workspace on the hiring tool, with a job advert it wrote](docs/workspace.jpg)
+
 Copyloom is not a real company. This is a portfolio project that shows the parts every AI SaaS needs, working together:
 
 | Part | What's here |
